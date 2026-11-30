@@ -14,6 +14,7 @@
   *  Data:2026-11-09 : two hours have a rest ,but fan always run don't run one 
   *                   minutes stop .is bug.
   *  data:2026-11-19  : compatible with older version display board modify 
+  *  datg:2026-11-20  : compatible with older version for display board modify .
   *
   ******************************************************************************
   */

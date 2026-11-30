@@ -757,48 +757,8 @@ void donot_smart_app_power_on_init(void)
 **/
 void app_timer_power_on_reference(void)
 {
-    #if 0
-          if(get_ptc_value()==1){
-              
-				SendWifiData_To_Cmd(0x02,0x01);
-				tx_thread_sleep(1);
-			}
-			else if(get_ptc_value() ==0){
-					
-                    
-					SendWifiData_To_Cmd(0x02,0x0);
-					tx_thread_sleep(1);
-
-			}
-
-
-			if(gctl_t.gUltrasonic==1){
-
-					SendWifiData_To_Cmd(0x04,0x01);
-					tx_thread_sleep(1);
-			}
-			else {
-					gctl_t.gUltrasonic=0;
-					SendWifiData_To_Cmd(0x04,0x0);
-					tx_thread_sleep(1);
-			}
-
-			if(gctl_t.gPlasma == 1){
-			
-			  SendWifiData_To_Cmd(0x03,0x01);
-			  tx_thread_sleep(1);
-
-
-			}
-			else{
-               
-				SendWifiData_To_Cmd(0x03,0);
-				tx_thread_sleep(1);
-
-			}
-
-	#else 
-     // 1. 局部变量缓存状态，避免多次调用函数或中途状态被其它时片修改
+  
+    // 1. 局部变量缓存状态，避免多次调用函数或中途状态被其它时片修改
    // 1. 局部变量初始化时，直接一步到位完成数据清洗（非1即0）
     uint8_t ptc_val      = (get_ptc_value() == 1) ? 1 : 0;
     uint8_t ultrasonic   = (gctl_t.gUltrasonic == 1) ? 1 : 0;
@@ -810,31 +770,27 @@ void app_timer_power_on_reference(void)
     // 3. 仅需一次 Sleep 释放 CPU 控制权
     tx_thread_sleep(2);
 
-   
-
-	#endif 
-
-
-			
 }
 
-
+/**
+*@brief
+*@notice
+*@param
+**/
 void direct_temperature_compraison_handler(void)
 {
-if(gctl_t.set_temperature_value > gctl_t.gDht11_temperature){
-		 
-				 
-				  
-				   gpro_t.gPtc=1;
-				   if(gpro_t.twoHoursStop_flag == false)PTC_SetHigh();
-				   
-			}
-			else{
-			   
-				gpro_t.gPtc =0 ;//gctl_t.gDry =0;
+	if(gctl_t.set_temperature_value > gctl_t.gDht11_temperature){
 
-				PTC_SetLow();
-			}
+		gpro_t.gPtc=1;
+		if(gpro_t.twoHoursStop_flag == false)PTC_SetHigh();
+
+	}
+	else{
+
+		gpro_t.gPtc =0 ;//gctl_t.gDry =0;
+
+		PTC_SetLow();
+	}
 
 }
 

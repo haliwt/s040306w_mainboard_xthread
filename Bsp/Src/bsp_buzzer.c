@@ -125,3 +125,15 @@ void delay_us_nop(uint32_t us)
 }
 
 #endif 
+
+void error_sound_handler(void)
+{
+	buzzer_sound();
+	tx_thread_sleep(10);
+	buzzer_sound();
+	tx_thread_sleep(10);
+	buzzer_sound();
+
+
+
+}

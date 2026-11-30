@@ -42,7 +42,7 @@
 void MX_GPIO_Init(void)
 {
 
-#if NEW_PCB
+#if NEW_PCB_S0403W
 	
   //LL_EXTI_InitTypeDef EXTI_InitStruct = {0};
    LL_GPIO_InitTypeDef GPIO_InitStruct = {0};

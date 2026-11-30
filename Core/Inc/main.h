@@ -77,9 +77,11 @@ void Error_Handler(void);
 #define OLDER_PCB   0
 
 
-#define NEW_PCB   0
+//#define NEW_PCB   0
 
-#if NEW_PCB
+#define NEW_PCB_S0403W   0  //different of  2024 year befor and after .version .
+
+#if NEW_PCB_S0403W
 
 #define WIFI_TX_Pin           LL_GPIO_PIN_2
 #define WIFI_TX_GPIO_Port      GPIOA

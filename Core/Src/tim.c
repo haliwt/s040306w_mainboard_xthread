@@ -26,7 +26,7 @@
 
 /* TIM1 init function */
 
-#if NEW_PCB
+#if NEW_PCB_S0403W
 
 void MX_TIM1_Init(void)
 {

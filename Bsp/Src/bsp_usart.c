@@ -361,7 +361,7 @@ static void usart1_protocol_state_machine(uint8_t *pdata)
 
 	  case ptc_on_off: //PTC key of command .
 
-       if(pdata[3] == 0x01 ){//phone_cmd_power
+       if(pdata[3] == 0x01 && gpro_t.gpower_on == power_on){//phone_cmd_power
 
 	     buzzer_sound();
 	
@@ -380,7 +380,7 @@ static void usart1_protocol_state_machine(uint8_t *pdata)
 
 		 
 	   }
-       else if(pdata[3]== 0x0 ){
+       else if(pdata[3]== 0x0 && gpro_t.gpower_on == power_on){
 	   
 		 
           buzzer_sound();
@@ -394,6 +394,22 @@ static void usart1_protocol_state_machine(uint8_t *pdata)
           tx_thread_sleep(2); 
      
        }
+	   else if(pdata[3]== 0x01 && gpro_t.gpower_on == power_off){
+             gpro_t.gpower_on = power_on;
+			fan_full_run();//WT.EDIT 2026.01.26
+			PLASMA_SetHigh();
+	        ultrasonic_open();   //ultrasnoic ON 
+	        PTC_SetHigh();
+           
+	   }
+	   else if(pdata[3]== 0 && gpro_t.gpower_on == power_off){
+             gpro_t.gpower_on = power_on;
+			fan_full_run();//WT.EDIT 2026.01.26
+			PLASMA_SetHigh();
+	        ultrasonic_open();   //ultrasnoic ON 
+	       // PTC_SetHigh();
+           
+	   }
       break;
 
 	  
@@ -584,7 +600,7 @@ static void usart1_protocol_state_machine(uint8_t *pdata)
 
 		      if(gpro_t.twoHoursStop_flag== false){
 
-			        SendWifiData_Answer_Cmd(0x19 ,0x0);//copy cmd
+			        SendWifiData_Answer_Cmd(0x19 ,0);//copy cmd
 					tx_thread_sleep(2);
 				   
 
@@ -695,8 +711,8 @@ static void usart1_protocol_state_machine(uint8_t *pdata)
 
 	 case 0x1A:
 	 case 0x2A: //smart phone or display  board set temperature .receive.
-	 
-		   if(pdata[4]==0x01){
+	       
+		   if(pdata[4]==0x01 && gpro_t.gpower_on == power_on ){
 			  
 			    gpro_t.tx_wifi_temperature_f = 1;
 		        gpro_t.ptc_active_f++;
@@ -719,6 +735,28 @@ static void usart1_protocol_state_machine(uint8_t *pdata)
 		       }
              
 	      }
+		  else if(pdata[4]==0x01 && gpro_t.gpower_on == power_off){
+
+            //error_sound_handler();
+              gpro_t.gpower_on = power_on;
+			  fan_full_run();//WT.EDIT 2026.01.26
+			  PLASMA_SetHigh();
+	          ultrasonic_open();   //ultrasnoic ON 
+	          //PTC_SetHigh();
+
+			   if(gctl_t.set_temperature_value > gctl_t.gDht11_temperature){
+			
+			        gpro_t.gPtc=1;
+					if(gpro_t.twoHoursStop_flag ==0)PTC_SetHigh();
+					  
+			   }
+			   else{
+			   	  
+				   gpro_t.gPtc =0 ;//gctl_t.gDry =0;
+
+			       PTC_SetLow();
+		       }
+          }
 		  
 		
 		

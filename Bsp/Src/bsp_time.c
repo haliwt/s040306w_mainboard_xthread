@@ -147,7 +147,7 @@ static void older_version_two_hours_handler(void)
 
 	case 0x0://older version 
 
-      #if 1
+      #if 0
 
 	  if(gpro_t.gTimer_conter_twohours_minutes >4 && gpro_t.twoHoursStop_flag ==0){
 
@@ -183,7 +183,7 @@ static void older_version_two_hours_handler(void)
 	           FAN_Stop();
       }
 
-	 #if 1
+	 #if 0
 
 	 if(gpro_t.twoHoursStop_flag ==1 && gpro_t.gTimer_conter_twohours_minutes > 2 && define_twohours_flag ==2){
 
